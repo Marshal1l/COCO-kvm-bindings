@@ -503,6 +503,8 @@ pub const KVM_S390_SIE_PAGE_OFFSET: u32 = 1;
 pub const KVM_VM_TYPE_ARM_SHIFT: u32 = 8;
 pub const KVM_VM_TYPE_ARM_MASK: u32 = 3840;
 pub const KVM_VM_TYPE_ARM_IPA_SIZE_MASK: u32 = 255;
+pub const KVM_VM_TYPE_ARM_REALM: u32 = (1 << KVM_VM_TYPE_ARM_SHIFT) & KVM_VM_TYPE_ARM_MASK;
+pub const KVM_VM_TYPE_ARM_NORMAL: u32 = (0 << KVM_VM_TYPE_ARM_SHIFT) & KVM_VM_TYPE_ARM_MASK;
 pub const KVM_CAP_IRQCHIP: u32 = 0;
 pub const KVM_CAP_HLT: u32 = 1;
 pub const KVM_CAP_MMU_SHADOW_CACHE_CONTROL: u32 = 2;
@@ -7852,6 +7854,13 @@ pub struct kvm_reg_list {
     pub n: __u64,
     pub reg: __IncompleteArrayField<__u64>,
 }
+#[repr(C)]
+#[derive(Debug, Default)]
+pub struct kvm_mmio_region {
+    pub guest_phys_addr: __u64,
+    pub memory_size: __u64,
+}
+
 #[test]
 fn bindgen_test_layout_kvm_reg_list() {
     const UNINIT: ::std::mem::MaybeUninit<kvm_reg_list> = ::std::mem::MaybeUninit::uninit();
